@@ -105,6 +105,10 @@ These details took the most tuning in ButterKit:
 
 ## Settings
 
+<p align="center">
+  <img src="assets/foil-card-settings.webp" width="800" alt="Diagram of the three layers the foil adds to a card: foil color, texture and cursor. Each layer shows the sample card at that stage and lists its settings with Sticker's default and the .card value.">
+</p>
+
 | Setting | Default | `.card` | What it does |
 | --- | :---: | :---: | --- |
 | `scale` | 3 | 3 | Size of the rainbow bands |
