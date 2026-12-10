@@ -2,6 +2,34 @@
 
 Every ButterKit release, newest first. This file mirrors [butterkit.app/changelog](https://butterkit.app/changelog?utm_source=github), where each release has full notes, images and video.
 
+## 3.4.01
+
+**Open and close the MacBook Pro lid and bug fixes**  
+<sub>December 9, 2026</sub>
+
+- **Open and close the MacBook Pro.** The Hinge control now works on the MacBook Pro too, from Closed · 0° to Open · 135°. Your screenshot and callouts turn with the lid, on the canvas and in every export.
+- **Lifetime licenses work offline.** Lifetime licenses from butterkit.app now stay Pro when ButterKit can't reach the license server, so working offline never pauses Pro.
+- **An iPhone Duo tab in the Preview sheet.** iPhone Duo screenshots now have their own tab, with open and closed boards together, instead of mixing in with your other iPhone screenshots.
+- The App Store Connect account sheet now links straight to the page where you create your API key.
+- Fixes an issue where some changes could be lost when closing a window, including App Store text you typed, dropped screenshots, translations and edits made over MCP.
+- Fixes the iPhone Duo's cover camera, which sat too far from the corner and looked too large. It now matches Xcode's Device Hub.
+
+[Full release notes](https://butterkit.app/changelog/v3-4-01-macbook-hinge/?utm_source=github)
+
+## 3.3.11
+
+**Position sliders for callouts, steadier App Store Connect uploads, and OpenCode Go translations**  
+<sub>November 30, 2026</sub>
+
+- **Nudge callouts into place.** New Position X and Position Y sliders make it easy to adjust where callouts appear. When "Link callouts to source" is off, each localization can have its own position. Thanks to Terri M!
+- **Steadier App Store Connect uploads.** When Apple leaves a few screenshots stuck in processing, ButterKit now puts your previous screenshots back and tries once more on its own, with fresh copies of the stuck images ([GitHub Issue #16](https://github.com/zspitulski/ButterKit/issues/16))
+- **OpenCode Go translations.** Adds OpenCode Go as a translation engine. Thanks fotidim!
+- Fixes an iPhone Duo cropping issue where some pixels could go missing near the corners (thanks Phil S)
+- Fixes a bug that could cause callouts to reposition incorrectly on MacBook 3D devices
+- Fixes an issue where a Solid callout border on a MacBook covered the whole callout instead of framing it
+
+[Full release notes](https://butterkit.app/changelog/v3-3-11-callout-position/?utm_source=github)
+
 ## 3.3.03
 
 **App Preview upload fix and iPhone Duo screenshot fix**  
