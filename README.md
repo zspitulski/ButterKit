@@ -1,11 +1,16 @@
 <p align="center">
-  <img src="assets/app-icon.png" width="140" height="140" alt="ButterKit app icon">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.svg">
+    <img src="assets/wordmark.svg" width="300" alt="ButterKit">
+  </picture>
 </p>
 
-<h1 align="center">ButterKit</h1>
+<p align="center">
+  A native Mac app for Apple developers. Design your App Store screenshots once, translate them into all 50 App Store languages, and publish straight to App Store Connect.
+</p>
 
 <p align="center">
-  The native Mac app for App Store screenshots. Design once, translate into all 50 App Store languages, and publish straight to App Store Connect.
+  <sub>Used by thousands of developers · “It's really good.” <b>Dave Verwer</b>, iOS Dev Weekly</sub>
 </p>
 
 <p align="center">
@@ -42,8 +47,33 @@
 </p>
 
 <p align="center">
-  <img src="assets/whats-new-3.0.png" alt="What's new in ButterKit 3.0: Header and Search Results artwork, iPhone Duo screenshots, one-click move to the new iOS sizes, and more">
+  <img src="assets/screens/translate.webp" width="32%" alt="The Add Localization panel listing App Store languages, with on-device translation selected">
+  <img src="assets/screens/mac-callouts.webp" width="32%" alt="A MacBook screenshot with a floating callout, and the callout and hinge angle settings in the inspector">
+  <img src="assets/screens/iphone-duo.webp" width="32%" alt="An iPhone Duo screenshot in landscape, with the hinge angle and device style settings in the inspector">
 </p>
+
+## In this repo
+
+This repository holds open-source code, a guide to the document format, automation examples, the changelog and the public issue tracker. The code, docs and examples are MIT licensed.
+
+<p align="center">
+  <a href="source/foil-card"><img src="source/foil-card/assets/foil-card.gif" width="640" alt="ButterKit's Settings window: the Free license card tilts toward the pointer, a license key is entered, and the Pro card sweeps in with a year stamp"></a>
+</p>
+
+<p align="center">
+  <a href="source/foil-card"><img src="source/foil-card/assets/foil-card-settings.webp" width="640" alt="Diagram of the three layers the foil adds to a card: foil color, texture and cursor. Each layer shows the sample card at that stage and lists its settings."></a>
+</p>
+
+| Resource | What it is |
+| --- | --- |
+| [**Foil&nbsp;card**](source/foil-card) | The holographic license card from ButterKit's Settings, as a SwiftUI package: a Metal foil shader that follows the pointer, a finger or the device's tilt, plus the card layout, the unlock sweep and year stamps. The foil shaders are adapted from [Sticker](https://github.com/bpisano/Sticker) by Benjamin Pisano. |
+| [**butterkit&#8209;mcp**](source/mcp) | The bridge your AI tool launches to talk to ButterKit. Read exactly what runs on your Mac, or build it yourself. |
+| [**Agent&nbsp;skill**](skills/butterkit-app-store-screenshots/SKILL.md) | Teaches your AI tool to set up ButterKit and make, translate and upload App Store screenshots with it |
+| [**Document&nbsp;format**](format) | How a `.butterkit` document is laid out, with a real sample document and a reader script |
+| [**Examples**](examples) | A fastlane lane, linked folder layouts and agent prompts |
+| [**Changelog**](CHANGELOG.md) | Every release, mirrored from [butterkit.app/changelog](https://butterkit.app/changelog?utm_source=github) |
+
+More components are on the way. Star this repo to find it again, or watch it to hear when they land.
 
 ## Free templates
 
@@ -58,17 +88,6 @@ Start from a finished design. Every template is free, works in the free version 
 | [Get template](https://butterkit.app/templates/sahara/?utm_source=github) | [Get template](https://butterkit.app/templates/minimalist-dark/?utm_source=github) | [Get template](https://butterkit.app/templates/minimalist-light/?utm_source=github) |
 
 Browse every template at [butterkit.app/templates](https://butterkit.app/templates?utm_source=github).
-
-## Source code
-
-<p align="center">
-  <img src="source/foil-card/assets/foil-card.gif" width="640" alt="ButterKit's Settings window: the Free license card tilts toward the pointer, a license key is entered, and the Pro card sweeps in with a year stamp">
-</p>
-
-- **[Foil card](source/foil-card).** The holographic license card from ButterKit's Settings, as a SwiftUI package: a Metal foil shader that tilts toward the pointer, the card layout, the unlock sweep and year stamps. The foil shaders are adapted from [Sticker](https://github.com/bpisano/Sticker) by Benjamin Pisano.
-- **[butterkit-mcp](source/mcp).** The bridge your AI tool launches to talk to ButterKit. Read exactly what runs on your Mac, or build it yourself.
-
-Both are MIT licensed, like the rest of this repo.
 
 ## Why ButterKit
 
@@ -97,10 +116,9 @@ With ButterKit you design those 10 once. It translates them into every App Store
 - **AI agents (MCP).** A built-in MCP server lets Claude, Cursor or Codex in ChatGPT design, translate and publish through ButterKit.
 - **Native and local.** Built with SwiftUI and RealityKit, running on your Mac. Your designs never pass through a ButterKit server.
 - **Open, Git-friendly files.** A `.butterkit` document is a folder of plain JSON and your images. Unchanged linked screenshots keep their files, so Git only sees images that really changed. The [format guide](format/README.md) shows how to get readable diffs.
+- **Signed and sandboxed.** ButterKit runs in Apple's App Sandbox. The download from butterkit.app is signed with an Apple Developer ID and notarized by Apple, so macOS verifies it before it opens. The Mac App Store version is reviewed and signed by Apple.
 
-## One-time purchase available
-
-Pro is available as a one-time Lifetime license that doesn't expire, or as a Supporter plan. It removes the export watermark and adds App Store Connect publishing. The free version includes the design tools and templates, with watermarked exports. Education, veteran and first responder discounts are 50% off. [See pricing](https://butterkit.app/pricing?utm_source=github).
+The free version includes the design tools and templates, with watermarked exports. Pro removes the watermark and adds App Store Connect publishing, as a one-time Lifetime license that doesn't expire or as a Supporter plan. Education, veteran and first responder discounts are 50% off. [See pricing](https://butterkit.app/pricing?utm_source=github).
 
 ## Connect your AI agent
 
@@ -132,19 +150,6 @@ ButterKit ships with an MCP server, so any agent that speaks the [Model Context 
 
 > [!TIP]
 > ButterKit does not need to be open when your agent starts. The first tool call launches it for you. See the [MCP docs](https://butterkit.app/docs/mcp/?utm_source=github) for the full tool list and setup for other clients.
-
-## What's in this repository
-
-This repository holds source code, a guide to the document format, automation examples, the changelog and the public issue tracker.
-
-| Folder | What it is |
-| --- | --- |
-| [`source/`](source) | Code you can build on its own: [`butterkit-mcp`](source/mcp), the small bridge your AI tool launches, and the [foil card](source/foil-card) from ButterKit's Settings |
-| [`format/`](format) | How a `.butterkit` document is laid out, with a real sample document and a reader script |
-| [`examples/`](examples) | A fastlane lane, linked folder layouts and agent prompts |
-| [`CHANGELOG.md`](CHANGELOG.md) | Every release, mirrored from [butterkit.app/changelog](https://butterkit.app/changelog?utm_source=github) |
-
-**Signed and sandboxed.** ButterKit runs in Apple's App Sandbox. The download from butterkit.app is signed with an Apple Developer ID and notarized by Apple, so macOS verifies it before it opens. The Mac App Store version is reviewed and signed by Apple.
 
 ## Bugs and ideas
 
@@ -178,33 +183,9 @@ This is ButterKit's public issue tracker.
       <sub><b>Michael Watkins</b><br>Founder of Vibe Worker</sub>
     </td>
     <td width="50%" valign="top">
-      “ButterKit is so versatile. Creating screenshots, uploading App Store Connect metadata, localization, it does it all.”
-      <br><br>
-      <sub><b>David Bireta</b><br>Developer, Cubefreecoder.com</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
       “ButterKit is the first app I've seen that can generate really good results with relatively little effort. It was an insta-buy.”
       <br><br>
       <sub><b>Mark Smith</b><br>Founder of Mosey Parker</sub>
-    </td>
-    <td width="50%" valign="top">
-      “My conversion rates have improved substantially with ButterKit.”
-      <br><br>
-      <sub><b>enclavedev</b><br>Developer</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      “ButterKit is, by far, the best app for this. It has sped up my workflow 100x.”
-      <br><br>
-      <sub><b>@paulboyce</b><br>Reddit</sub>
-    </td>
-    <td width="50%" valign="top">
-      “I've tried 10 tools for this and ButterKit is the best.”
-      <br><br>
-      <sub><b>Cinematographer7</b><br>Reddit</sub>
     </td>
   </tr>
 </table>
