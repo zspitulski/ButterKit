@@ -112,11 +112,25 @@ private struct DemoView: View {
                 slider("Highlight", value: $style.lightIntensity, in: 0...0.5)
                 slider("Tilt", value: $style.hoverTilt, in: 0...0.3)
                 slider("Hover scale", value: $style.hoverScale, in: 1...1.06)
+                Toggle("Follow the pointer", isOn: motion(.hover))
+                Toggle("Follow a drag", isOn: motion(.drag))
                 Button("Reset") { style = .card }
                     .disabled(style == .card)
             }
         }
         .formStyle(.grouped)
+    }
+
+    private func motion(_ input: FoilStickerStyle.Motion) -> Binding<Bool> {
+        Binding {
+            style.motion.contains(input)
+        } set: { isOn in
+            if isOn {
+                style.motion.insert(input)
+            } else {
+                style.motion.remove(input)
+            }
+        }
     }
 
     private func slider<V: BinaryFloatingPoint>(_ title: String, value: Binding<V>, in range: ClosedRange<V>) -> some View

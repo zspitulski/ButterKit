@@ -6,12 +6,12 @@
 
 The holographic license card from ButterKit's **Settings > License**, as a SwiftUI package. It has four parts:
 
-- **`.foilSticker(_:)`** puts a rainbow foil with a diamond pattern and grain on any view, plus a highlight and a tilt that follow the pointer.
+- **`.foilSticker(_:)`** puts a rainbow foil with a diamond pattern and grain on any view, plus a highlight and a tilt that follow the pointer, a finger or the device's tilt.
 - **`FoilCard`** builds a card in the order that keeps the foil clean: your artwork and overlays, a hairline edge, the rounded clip, one flattened layer, then the foil.
 - **`.foilCardSweep()`** is the transition that plays when Pro unlocks. The new card sweeps in over the old one on a soft diagonal edge.
 - **`YearStamps`** draws a passport-style stamp for each year since a date.
 
-Requires macOS 14 or iOS 17. The tilt and highlight follow a mouse or trackpad pointer, so on iPhone the card shows the foil without moving.
+Requires macOS 14 or iOS 17. On a Mac the tilt and highlight follow the pointer. On iPhone and iPad they follow a finger dragged across the card, and move gently as the device tilts.
 
 ## Try it
 
@@ -20,13 +20,15 @@ cd source/foil-card
 swift run FoilCardDemo
 ```
 
-The demo shows a sample card with sliders for the foil settings and a toggle that plays the unlock sweep. You can also open `Package.swift` in Xcode and run the **FoilCardDemo** scheme.
+The demo shows a sample card with sliders for the foil settings, switches for pointer and drag motion, and a toggle that plays the unlock sweep. It runs on a Mac, so it has no device tilt. You can also open `Package.swift` in Xcode and run the **FoilCardDemo** scheme.
 
 ## Add it to your project
 
 Drag this folder into your Xcode project, then add the **FoilCard** library to your target under **Frameworks, Libraries, and Embedded Content**. It can't be added by URL, because it lives in a subfolder of this repo.
 
-You can also copy the five files in [`Sources/FoilCard`](Sources/FoilCard) into your app target. The shaders then build into your app's default Metal library, and the code finds them there.
+You can also copy the six files in [`Sources/FoilCard`](Sources/FoilCard) into your app target. The shaders then build into your app's default Metal library, and the code finds them there.
+
+To update, pull this repo, or copy the files in `Sources/FoilCard` again. New settings have defaults, so code that builds a `FoilStickerStyle` keeps compiling.
 
 ## Usage
 
@@ -51,6 +53,23 @@ FoilCard {
 Image("Sticker")
     .foilSticker() // Sticker's default look
 ```
+
+### Motion
+
+Three things move the foil: the pointer, a drag and the device's tilt. All three are on by default. Choose which ones a view uses with `motion`:
+
+```swift
+var style = FoilStickerStyle.card
+style.motion = [.hover, .drag] // No device tilt
+style.motion = .none           // A foil that stays still
+
+FoilCard(style: style) { artwork }
+```
+
+- **Drag** follows a finger, or a pressed pointer, and lets go when it lifts. It runs alongside other gestures, so buttons on the card and a scroll view around it keep working.
+- **Device tilt** reads the motion sensors on iPhone and iPad. It needs no permission. The foil moves as the device moves, then settles back over a few seconds, so a card at rest looks the same at any angle. `gyroReach` sets how far it moves. It pauses while Reduce Motion is on, and the sensors run only while a foil view is on screen.
+
+A pointer or finger takes over from the device tilt while it is on the card.
 
 ### Unlock sweep
 
@@ -120,8 +139,10 @@ These details took the most tuning in ButterKit:
 | `noiseScale` | 100 | 200 | Size of the grain |
 | `noiseIntensity` | 1.2 | 1.2 | 1 hides the grain. Further from 1 shows it more. |
 | `lightIntensity` | 0.3 | 0.08 | Strength of the highlight that follows the pointer |
-| `hoverTilt` | 1 | 0.05 | How far the view tilts toward the pointer |
-| `hoverScale` | 1 | 1.02 | Scale while hovered |
+| `hoverTilt` | 1 | 0.05 | How far the view tilts toward the pointer, a finger or the device's tilt |
+| `hoverScale` | 1 | 1.02 | Scale while hovered or touched |
+| `motion` | `.all` | `.all` | What moves the foil: `.hover`, `.drag`, `.gyro` |
+| `gyroReach` | 0.5 | 0.5 | How far the device's tilt moves the foil. 1 reaches the view's edge. |
 
 ## Files
 
@@ -129,6 +150,7 @@ These details took the most tuning in ButterKit:
 | --- | --- |
 | [`Sources/FoilCard/FoilSticker.metal`](Sources/FoilCard/FoilSticker.metal) | The foil and highlight shaders |
 | [`Sources/FoilCard/FoilSticker.swift`](Sources/FoilCard/FoilSticker.swift) | `.foilSticker(_:)` and `FoilStickerStyle` |
+| [`Sources/FoilCard/FoilMotion.swift`](Sources/FoilCard/FoilMotion.swift) | Drag and device tilt, and how they blend with the pointer |
 | [`Sources/FoilCard/FoilCard.swift`](Sources/FoilCard/FoilCard.swift) | `FoilCard` and `FoilCardShape` |
 | [`Sources/FoilCard/FoilCardSweep.swift`](Sources/FoilCard/FoilCardSweep.swift) | `.foilCardSweep()` and `.foilCardHold` |
 | [`Sources/FoilCard/YearStamps.swift`](Sources/FoilCard/YearStamps.swift) | `YearStamps` |
@@ -146,9 +168,10 @@ Changes from Sticker:
 - The tilt, foil shift and highlight ease in and out instead of snapping, and the tilt rests at exactly 0.
 - `hoverScale` lifts the view toward the pointer.
 - One `FoilStickerStyle` value replaces the separate environment modifiers.
-- Only the diamond pattern and pointer motion are kept. Sticker also has a square pattern and accelerometer and drag motion.
+- Only the diamond pattern is kept. Sticker also has a square pattern.
+- The pointer, a drag and the device's tilt work together in one modifier. Sticker has them as separate motion effects, one at a time. The drag and device tilt here are new code, not Sticker's.
 
-`FoilCard`, the unlock sweep and the year stamps are new.
+`FoilCard`, the unlock sweep, the year stamps and `FoilMotion.swift` are new.
 
 ## License
 
