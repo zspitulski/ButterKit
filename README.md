@@ -73,7 +73,7 @@ This repository holds open-source code, a guide to the document format, automati
 | [**Examples**](examples) | A fastlane lane, linked folder layouts and agent prompts |
 | [**Changelog**](CHANGELOG.md) | Every release, mirrored from [butterkit.app/changelog](https://butterkit.app/changelog?utm_source=github) |
 
-More components are on the way. Star this repo to find it again, or watch it to hear when they land.
+More components are on the way. Star this repo to find it again.
 
 ## Free templates
 
